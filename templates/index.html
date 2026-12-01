@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TrueShield helps check suspicious messages, links, images, PDFs and QR codes.">
+  <title>TrueShield | Digital Safety Scanner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="shield">◆</span><span>TRUESHIELD<small> DIGITAL SAFETY SCANNER</small></span></a>
+    <span class="status"><i></i> SCANNER READY</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">YOUR PERSONAL DIGITAL SAFETY CHECK</div>
+      <h1>Check before you <span>click.</span></h1>
+      <p>Scan suspicious SMS messages, emails, links, photos, PDFs and QR codes in one place.</p>
+      <div class="chips"><span>SMS</span><span>EMAIL</span><span>URL</span><span>IMAGE</span><span>PDF</span><span>QR</span></div>
+    </section>
+
+    <section class="scanner-grid">
+      <div class="panel input-panel">
+        <div class="panel-heading"><div><div class="eyebrow">01 / INPUT SCANNER</div><h2>What would you like to check?</h2></div><span class="live-pill">● READY</span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-mode="sms">SMS</button>
+          <button class="tab" data-mode="email">Email</button>
+          <button class="tab" data-mode="url">Link</button>
+        </div>
+        <label for="messageInput" class="field-label" id="inputLabel">Paste your SMS message</label>
+        <textarea id="messageInput" placeholder="Example: Your bank account is suspended. Click this link to verify your KYC..." maxlength="20000"></textarea>
+        <div class="action-row"><span class="muted" id="charCount">0 / 20,000</span><button id="scanTextBtn" class="primary">Scan now <b>→</b></button></div>
+
+        <div class="or"><span>OR UPLOAD A FILE</span></div>
+        <div class="dropzone" id="dropzone" tabindex="0">
+          <input id="fileInput" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,.eml,.csv" hidden>
+          <div class="upload-icon">⇧</div>
+          <strong>Drop your file here</strong>
+          <span>or <button class="browse" id="browseBtn" type="button">browse files</button></span>
+          <small>JPG, PNG, WEBP, PDF, TXT, EML, CSV · Max 12 MB</small>
+        </div>
+        <div class="privacy-note">🔒 Files are processed by this server and deleted after scanning. Do not upload private or sensitive documents.</div>
+      </div>
+
+      <div class="panel result-panel">
+        <div class="panel-heading"><div><div class="eyebrow">02 / SCAN RESULT</div><h2>Detection report</h2></div><span class="report-id" id="reportId">WAITING</span></div>
+        <div class="empty-state" id="emptyState"><div class="radar">◎</div><h3>Ready when you are</h3><p>Paste a message or upload a supported file to start your scan.</p></div>
+        <div id="loadingState" class="empty-state hidden"><div class="spinner"></div><h3>Analyzing input…</h3><p>Please wait while TrueShield checks the content.</p></div>
+        <div id="resultContent" class="hidden">
+          <div class="verdict-card" id="verdictCard">
+            <div><div class="eyebrow">OVERALL VERDICT</div><h3 id="verdict">SUSPICIOUS</h3><p id="verdictSummary">Review this content carefully.</p></div>
+            <div class="score"><strong id="riskScore">0</strong><span>/ 100<br>RISK SCORE</span></div>
+          </div>
+          <div class="result-section"><h4>Why was it flagged?</h4><ul id="reasonList"></ul></div>
+          <div class="result-section hidden" id="urlSection"><h4>Links found</h4><div id="urlList"></div></div>
+          <div class="result-section hidden" id="extractSection"><h4>Extracted content preview</h4><pre id="extractPreview"></pre></div>
+          <div class="disclaimer" id="disclaimer">Automated checks can make mistakes. A low-risk result does not guarantee safety.</div>
+          <button class="secondary full" id="scanAnother">Scan another item</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="eyebrow">BUILT FOR EVERYDAY SAFETY</div><h2>One simple place to check suspicious content.</h2>
+      <div class="feature-grid">
+        <article><span>01</span><h3>Multiple formats</h3><p>Check text messages, emails, URLs, images, PDFs and QR codes.</p></article>
+        <article><span>02</span><h3>Clear explanations</h3><p>See which warning signs were found instead of only receiving a label.</p></article>
+        <article><span>03</span><h3>Privacy-minded</h3><p>Uploads are limited in size and temporary files are removed after processing.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer>TRUESHIELD © 2026 · A helpful screening tool, not a guarantee of security.</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
